@@ -1,0 +1,73 @@
+/* Синя година над спальним районом. Літери складені з клітинок, як вікна. */
+:root {
+  --bg: #1d1a5e;
+  --ink: #fff;
+  --lamp: #ffd35c;
+  --head-font: 'Handjet', 'Courier New', monospace;
+  --text-font: 'Geologica', system-ui, sans-serif;
+  --btn-bg: var(--lamp);
+  --btn-ink: #1d1a5e;
+  --btn-radius: 0;
+  --focus: #ff9fc0;
+  --dialog-bg: #ffd35c;
+  --dialog-ink: #1d1a5e;
+  --dialog-radius: 0;
+  --field-radius: 0;
+  --backdrop: rgb(18 15 66 / .75);
+}
+body { background: linear-gradient(#17155a, #3a2f95 48%, #8a5cb8 72%, #f2a0a8 92%); font-weight: 350; }
+dialog { --btn-bg: #1d1a5e; --btn-ink: #fff; }
+
+#intro, #greet {
+  position: fixed;
+  z-index: 3;
+  left: clamp(1.25rem, 5vw, 5rem);
+  top: clamp(4.5rem, 15vh, 9rem);
+  width: min(29vw, 27rem);
+}
+#intro { pointer-events: none; }
+#intro .link { pointer-events: auto; margin-top: .5rem; }
+h1, #greet h2 {
+  font: 500 clamp(3.2rem, 6.6vw, 6.6rem)/.84 var(--head-font);
+  color: var(--lamp);
+  margin-bottom: 1.25rem;
+  outline: none;
+  overflow-wrap: anywhere;
+}
+#intro p { font-size: 1.25rem; line-height: 1.4; min-height: 4.2em; text-wrap: pretty; }
+#intro p.in { animation: on .5s steps(5); }
+@keyframes on { 0% { opacity: 0; } 20% { opacity: 1; } 40% { opacity: .2; } 60%, 100% { opacity: 1; } }
+#greet { opacity: 0; transition: opacity .9s .3s; }
+#greet.on { opacity: 1; }
+#greet p { font-size: 1.25rem; line-height: 1.5; margin-bottom: 1.5rem; text-wrap: pretty; }
+#greet .sign { font: 500 2.4rem/1 var(--head-font); color: var(--lamp); }
+
+@media (max-aspect-ratio: 9/10) {
+  #intro, #greet { left: 0; right: 0; width: auto; padding: 0 1.25rem; }
+  #intro { top: 3.6rem; }
+  h1 { font-size: min(13.5vw, 4.6rem); margin-bottom: .4rem; }
+  #intro p { font-size: 1.0625rem; min-height: 2.8em; }
+  #intro .link { margin-top: 0; }
+  #greet {
+    top: auto; bottom: 0;
+    /* саме градієнт: під суцільною заливкою Chromium обрізає полотно */
+    background: linear-gradient(transparent, rgb(29 26 94 / .98) 2.2rem);
+    padding-top: 2rem;
+    padding-bottom: max(1.1rem, env(safe-area-inset-bottom));
+  }
+  #greet h2 { font-size: min(13vw, 4.4rem); margin-bottom: .6rem; }
+  #greet p { font-size: 1.0625rem; line-height: 1.4; margin-bottom: .9rem; }
+  #greet .sign { font-size: 2rem; }
+  #greet .btn { padding-inline: .8rem; font-size: min(1.0625rem, 4.4vw); }
+  #greet .row { flex-wrap: nowrap; }
+  #greet .btn:first-child { flex: 1; }
+}
+@media (max-height: 560px) and (min-aspect-ratio: 9/10) {
+  #intro, #greet { top: 3.6rem; }
+  #greet h2 { font-size: 3.6rem; }
+  #greet p { margin-bottom: 1rem; }
+  #greet .row { flex-wrap: nowrap; }
+  #greet .btn { padding-inline: .8rem; white-space: nowrap; }
+}
+.no3d #again { display: none; }
+.no3d #greet { position: static; width: auto; max-width: 38rem; margin: 18vh auto; padding: 0 1.25rem; }
